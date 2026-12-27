@@ -1,0 +1,72 @@
+{
+  "schema": "new-project.intent/v3",
+  "ticket": "ticket-010",
+  "summary": "Add errors/README.md catalog for wellmanifest/logs compliance",
+  "workstream": "governance",
+  "classification": {
+    "kind": "SERVICE",
+    "priority": "P2",
+    "origin": "health"
+  },
+  "allowedPaths": [
+    "project/ticket-010/**",
+    "TODO.md",
+    "project/TICKETS.md",
+    "errors/README.md"
+  ],
+  "forbiddenPaths": [
+    "project/ticket-*/user-*.md"
+  ],
+  "stacks": [],
+  "dependsOn": [],
+  "conflictsWith": [],
+  "integrationTicket": null,
+  "delivery": {
+    "acceptedBaseSha": "94fe23351041004fae941d9a9123bec6097d7a50",
+    "targetBranch": "main",
+    "outcome": "Add errors/README.md cataloging the 14 existing SSOT critical and error runbooks under docs/CRITICAL/ and docs/ERROR/ to clear GOV-LOGS-MISSING.",
+    "nonGoals": [
+      "No edits to existing runbooks or files hashed in dsl-manifest.json.",
+      "No runtime code changes."
+    ],
+    "complexity": "XS",
+    "estimatedMinutes": 5,
+    "budgets": {
+      "maxImplementationFiles": 1,
+      "maxAffectedComponents": 1,
+      "maxPublicInterfaceChanges": 0,
+      "maxRuntimeDependencies": 0
+    },
+    "architecture": {
+      "status": "accepted",
+      "decision": "Provide errors/README.md referencing the existing digest-bound runbooks under docs/CRITICAL/ and docs/ERROR/ without duplicating them.",
+      "components": [
+        {
+          "name": "error-catalog",
+          "paths": [
+            "errors/README.md"
+          ]
+        }
+      ],
+      "responsibilityChanges": false,
+      "interfaceChanges": [],
+      "dataChanges": [],
+      "ui": {
+        "impact": "none",
+        "states": [],
+        "evidence": []
+      },
+      "rollback": "Restore accepted base 94fe23351041004fae941d9a9123bec6097d7a50; revert pull request if verification fails."
+    },
+    "runtimeDependencies": [],
+    "validation": [
+      {
+        "criterion": "AC-01",
+        "commands": [
+          "./project/governance-check.sh --actor ci --base 94fe23351041004fae941d9a9123bec6097d7a50 --head HEAD"
+        ],
+        "evidence": "Governance check passes and wellman check reports 0 error(s)."
+      }
+    ]
+  }
+}
