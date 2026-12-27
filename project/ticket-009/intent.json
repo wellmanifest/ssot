@@ -1,0 +1,72 @@
+{
+  "schema": "new-project.intent/v3",
+  "ticket": "ticket-009",
+  "summary": "Add docs/README.md index for wellmanifest/docs compliance",
+  "workstream": "application",
+  "classification": {
+    "kind": "SERVICE",
+    "priority": "P2",
+    "origin": "health"
+  },
+  "allowedPaths": [
+    "project/ticket-009/**",
+    "TODO.md",
+    "project/TICKETS.md",
+    "docs/README.md"
+  ],
+  "forbiddenPaths": [
+    "project/ticket-*/user-*.md"
+  ],
+  "stacks": [],
+  "dependsOn": [],
+  "conflictsWith": [],
+  "integrationTicket": null,
+  "delivery": {
+    "acceptedBaseSha": "8b1f4c790b0d6c0f84cffd58e040d2dc231893bc",
+    "targetBranch": "main",
+    "outcome": "Add docs/README.md indexing all existing documentation, critical findings, and error runbooks under docs/ to clear GOV-DOCS-INDEX-MISSING.",
+    "nonGoals": [
+      "No edits to existing docs or files hashed in dsl-manifest.json.",
+      "No runtime code changes."
+    ],
+    "complexity": "XS",
+    "estimatedMinutes": 5,
+    "budgets": {
+      "maxImplementationFiles": 1,
+      "maxAffectedComponents": 1,
+      "maxPublicInterfaceChanges": 0,
+      "maxRuntimeDependencies": 0
+    },
+    "architecture": {
+      "status": "accepted",
+      "decision": "Create docs/README.md linking every existing Markdown file in docs/, docs/CRITICAL/, and docs/ERROR/.",
+      "components": [
+        {
+          "name": "docs-index",
+          "paths": [
+            "docs/README.md"
+          ]
+        }
+      ],
+      "responsibilityChanges": false,
+      "interfaceChanges": [],
+      "dataChanges": [],
+      "ui": {
+        "impact": "none",
+        "states": [],
+        "evidence": []
+      },
+      "rollback": "Restore accepted base 8b1f4c790b0d6c0f84cffd58e040d2dc231893bc; revert pull request if verification fails."
+    },
+    "runtimeDependencies": [],
+    "validation": [
+      {
+        "criterion": "AC-01",
+        "commands": [
+          "./project/governance-check.sh --actor ci --base 8b1f4c790b0d6c0f84cffd58e040d2dc231893bc --head HEAD"
+        ],
+        "evidence": "Governance check passes and GOV-DOCS-INDEX-MISSING is cleared."
+      }
+    ]
+  }
+}
