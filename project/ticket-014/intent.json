@@ -1,0 +1,75 @@
+{
+  "schema": "new-project.intent/v3",
+  "ticket": "ticket-014",
+  "summary": "Close outputSchema contracts for all five ssot DockURI v1 operations",
+  "workstream": "integration",
+  "classification": {
+    "kind": "FEATURE",
+    "priority": "P1",
+    "origin": "requested"
+  },
+  "allowedPaths": [
+    "project/ticket-014/**",
+    "TODO.md",
+    "project/TICKETS.md",
+    "operations/dockuri.json",
+    "operations/test_dockuri_manifest.py"
+  ],
+  "forbiddenPaths": [
+    "project/ticket-*/user-*.md"
+  ],
+  "stacks": [],
+  "dependsOn": [],
+  "conflictsWith": [],
+  "integrationTicket": null,
+  "delivery": {
+    "acceptedBaseSha": "47097446557c7ab80c6b171f185d854c765bd73f",
+    "targetBranch": "main",
+    "outcome": "Tighten all five outputSchema contracts in operations/dockuri.json to closed Draft 2020-12 definitions matching src/ssot.py, with pure stdlib live validation and negative tests in operations/test_dockuri_manifest.py.",
+    "nonGoals": [
+      "Do not modify src/ssot.py or existing examples/ fixtures",
+      "No runtime dependency additions"
+    ],
+    "complexity": "S",
+    "estimatedMinutes": 10,
+    "budgets": {
+      "maxImplementationFiles": 2,
+      "maxAffectedComponents": 1,
+      "maxPublicInterfaceChanges": 0,
+      "maxRuntimeDependencies": 0
+    },
+    "architecture": {
+      "status": "accepted",
+      "decision": "Keep catalog-only non-authoritative DockURI manifest metadata aligned with existing src/ssot.py return shapes and Finding.as_dict() dictionaries.",
+      "components": [
+        {
+          "name": "ssot-dockuri-manifest",
+          "paths": [
+            "operations/dockuri.json",
+            "operations/test_dockuri_manifest.py"
+          ]
+        }
+      ],
+      "responsibilityChanges": false,
+      "interfaceChanges": [],
+      "dataChanges": [],
+      "ui": {
+        "impact": "none",
+        "states": [],
+        "evidence": []
+      },
+      "rollback": "Revert the ticket branch commit or close the pull request before merge."
+    },
+    "runtimeDependencies": [],
+    "validation": [
+      {
+        "criterion": "AC-01",
+        "commands": [
+          "ruff check --no-cache operations/test_dockuri_manifest.py",
+          "PYTHONPATH=src python3 -B -m unittest discover -s operations -p 'test_*.py' -v"
+        ],
+        "evidence": "project/ticket-014/README.md"
+      }
+    ]
+  }
+}
