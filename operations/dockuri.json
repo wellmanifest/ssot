@@ -1,0 +1,109 @@
+{
+  "schema": "wellmanifest.dockuri/manifest/v1",
+  "app": "wellmanifest-ssot",
+  "repository": "https://github.com/wellmanifest/ssot",
+  "authority": "catalog_only_no_execution_grant",
+  "grants_execution_authority": false,
+  "operations": [
+    {
+      "id": "ssot_load_questionnaire",
+      "name": "ssot_load_questionnaire",
+      "uri": "proc://wellmanifest-ssot/questionnaire/load/v1",
+      "desc": "Load the canonical SSOT classification questionnaire JSON read-only.",
+      "effects": ["read"],
+      "runtimeRef": "src/ssot.py:load_questionnaire",
+      "tags": ["ssot", "questionnaire", "read"],
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [],
+        "properties": {
+          "path": {"type": ["string", "null"]}
+        }
+      },
+      "outputSchema": {
+        "type": "object"
+      }
+    },
+    {
+      "id": "ssot_classify",
+      "name": "ssot_classify",
+      "uri": "proc://wellmanifest-ssot/interview/classify/v1",
+      "desc": "Classify structured interview answers into a deterministic SSOT decision document.",
+      "effects": ["pure"],
+      "runtimeRef": "src/ssot.py:classify",
+      "tags": ["ssot", "classify", "pure"],
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["answers"],
+        "properties": {
+          "answers": {"type": "object"}
+        }
+      },
+      "outputSchema": {
+        "type": "object"
+      }
+    },
+    {
+      "id": "ssot_validate_interview",
+      "name": "ssot_validate_interview",
+      "uri": "proc://wellmanifest-ssot/interview/validate/v1",
+      "desc": "Validate an SSOT interview answer document without mutating disk.",
+      "effects": ["pure"],
+      "runtimeRef": "src/ssot.py:validate_interview",
+      "tags": ["ssot", "interview", "validate"],
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["document"],
+        "properties": {
+          "document": {"type": "object"}
+        }
+      },
+      "outputSchema": {
+        "type": "array"
+      }
+    },
+    {
+      "id": "ssot_validate_decision",
+      "name": "ssot_validate_decision",
+      "uri": "proc://wellmanifest-ssot/decision/validate/v1",
+      "desc": "Validate an SSOT decision document against invariants without mutating disk.",
+      "effects": ["pure"],
+      "runtimeRef": "src/ssot.py:validate_decision",
+      "tags": ["ssot", "decision", "validate"],
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["document"],
+        "properties": {
+          "document": {"type": "object"}
+        }
+      },
+      "outputSchema": {
+        "type": "array"
+      }
+    },
+    {
+      "id": "ssot_validate_standards_lock",
+      "name": "ssot_validate_standards_lock",
+      "uri": "proc://wellmanifest-ssot/standards-lock/validate/v1",
+      "desc": "Validate a standards lock document strictly without mutating disk.",
+      "effects": ["pure"],
+      "runtimeRef": "src/ssot.py:validate_standards_lock",
+      "tags": ["ssot", "standards-lock", "validate"],
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["document"],
+        "properties": {
+          "document": {"type": "object"}
+        }
+      },
+      "outputSchema": {
+        "type": "array"
+      }
+    }
+  ]
+}
